@@ -49240,6 +49240,12 @@ components:
             type: string
             format: email
             maxLength: 254
+        bcc_emails:
+          type: array
+          items:
+            type: string
+            format: email
+            maxLength: 254
         subject:
           type: string
           maxLength: 250
@@ -59357,6 +59363,9 @@ tags:
     - Documents: added `external_id` filter (exact match).
 
     - Emails: added `cc_emails` field, the addresses copied on the email.
+
+    - Emails: added `bcc_emails` field, the addresses blind copied on the email.
+    Recipients don't see them in the email.
 
     - Emails: added write-only `attachments` field, file uploads (URLs from
     `/file_uploads/`) sent as attachments, at most 10 and 15 MB in total.
