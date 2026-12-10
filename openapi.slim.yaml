@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: GSMTasks API
-  version: 2.11.10
+  version: 2.11.11
   description: The GSMtasks API is a RESTful web service for developers to
     programmatically interact with GSMtasks data, real-time delivery and task
     management and route optimization functionality.
@@ -58722,6 +58722,7 @@ components:
         * `truck` - Truck
     VersionEnum:
       enum:
+      - 2.11.11
       - 2.11.10
       - 2.11.9
       - 2.11.8
@@ -58815,6 +58816,7 @@ components:
       - 2.0.0
       type: string
       description: |-
+        * `2.11.11` - 2.11.11
         * `2.11.10` - 2.11.10
         * `2.11.9` - 2.11.9
         * `2.11.8` - 2.11.8
@@ -59332,6 +59334,14 @@ tags:
   x-traitTag: true
 - name: changelog
   description: >-
+    ### 2.11.11
+
+    - Configuration: added web app features `deck_map` (draw the maps with
+    deck.gl instead of the Google Maps JavaScript map) and `google_maps_raster`
+    (draw Google's raster tiles instead of Google's own map), both set per
+    account. Earlier versions don't get them.
+
+
     ### 2.11.10
 
     - Form rules: a native rule (with `form`) can store its own `edit_url`,
