@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: GSMTasks API
-  version: 2.11.11
+  version: 2.11.12
   description: The GSMtasks API is a RESTful web service for developers to
     programmatically interact with GSMtasks data, real-time delivery and task
     management and route optimization functionality.
@@ -58559,6 +58559,9 @@ components:
         feature_tracker_map_provider:
           type: string
           readOnly: true
+        feature_tracker_map:
+          type: string
+          readOnly: true
         google_maps_region:
           type: string
           readOnly: true
@@ -58569,6 +58572,7 @@ components:
       - account
       - assignees
       - default_map_location
+      - feature_tracker_map
       - feature_tracker_map_provider
       - google_maps_region
       - id
@@ -58722,6 +58726,7 @@ components:
         * `truck` - Truck
     VersionEnum:
       enum:
+      - 2.11.12
       - 2.11.11
       - 2.11.10
       - 2.11.9
@@ -58816,6 +58821,7 @@ components:
       - 2.0.0
       type: string
       description: |-
+        * `2.11.12` - 2.11.12
         * `2.11.11` - 2.11.11
         * `2.11.10` - 2.11.10
         * `2.11.9` - 2.11.9
@@ -59334,6 +59340,19 @@ tags:
   x-traitTag: true
 - name: changelog
   description: >-
+    ### 2.11.12
+
+    - Trackers (public): added `feature_tracker_map`, the account's tracking
+    page map: `gmaps-google-api` (Google Maps JavaScript map),
+    `gmaps-google-raster` (Google Maps JavaScript map drawing Google's raster
+    tiles), `deck-google-api` (deck.gl over Google's own map) or
+    `deck-google-raster` (deck.gl drawing Google's raster tiles). Existing
+    accounts have `gmaps-google-api`; accounts created from now on start on
+    `deck-google-raster`, for the tracking page and the web app
+    (`features.deck_map` and `features.google_maps_raster`). Earlier versions
+    don't get it.
+
+
     ### 2.11.11
 
     - Configuration: added web app features `deck_map` (draw the maps with
